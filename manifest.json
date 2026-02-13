@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn AI Post Blocker",
+  "version": "1.0.0",
+  "description": "Hides posts from your LinkedIn feed that talk about AI",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.linkedin.com/*", "https://linkedin.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LinkedIn AI Post Blocker"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*", "https://linkedin.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
